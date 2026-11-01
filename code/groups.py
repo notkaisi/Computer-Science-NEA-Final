@@ -25,8 +25,9 @@ class AllSprites(pygame.sprite.Group):
             min_offset_y = -(self.map_height - window_height)
             offset_y = max(min_offset_y, min(0, self.offset.y))
 
-        self.offset.x = offset_x
-        self.offset.y = offset_y
+        # rounding values here stops the entities from jittering
+        self.offset.x = round(offset_x)
+        self.offset.y = round(offset_y)
 
         ground_sprites = [sprite for sprite in self if hasattr(sprite, 'ground')]
         object_sprites = [sprite for sprite in self if not hasattr(sprite, 'ground')]

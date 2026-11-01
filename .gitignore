@@ -1,4 +1,6 @@
-.vs/
 __pycache__/
 *.pyc
-.vscode/
+save.txt
+save.tmp
+*.orig
+*.bak

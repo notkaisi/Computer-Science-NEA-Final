@@ -41,3 +41,17 @@ def tile_importer(cols, *path):
                 cutout_surf.blit(surf, (0,0),cutout_rect)
                 attack_frames[file_name.split('.')[0]].append(cutout_surf)
     return attack_frames
+
+def remove_white_background(surf, tolerance=40):
+    # makes the white background transparent. Only white connected to the image edge is removed,
+    # so white inside the art (eyes, highlights) is kept
+    surf = surf.convert_alpha()
+    white = pygame.mask.from_threshold(surf, (255, 255, 255, 255), (tolerance, tolerance, tolerance, 255))
+    background = pygame.mask.Mask(surf.get_size())
+    w, h = surf.get_size()
+    edge = [(x, 0) for x in range(w)] + [(x, h - 1) for x in range(w)] + [(0, y) for y in range(h)] + [(w - 1, y) for y in range(h)]
+    for pos in edge:
+        if white.get_at(pos) and not background.get_at(pos):
+            background.draw(white.connected_component(pos), (0, 0))
+    background.invert()
+    return background.to_surface(setsurface=surf, unsetcolor=(0, 0, 0, 0))

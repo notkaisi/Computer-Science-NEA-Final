@@ -26,7 +26,7 @@ class Player(pygame.sprite.Sprite):
 
         #movement
         self.direction = pygame.Vector2()
-        self.speed = 250
+        self.speed = tile_size * 4
         self.collision_sprites = collision_sprites
 
         #animation

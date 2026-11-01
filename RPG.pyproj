@@ -4,14 +4,15 @@
     <SchemaVersion>2.0</SchemaVersion>
     <ProjectGuid>f012ef7a-2a6f-4095-b9df-ab1e72beb4b8</ProjectGuid>
     <ProjectHome>.</ProjectHome>
-    <StartupFile>
-    </StartupFile>
+    <StartupFile>code\main.py</StartupFile>
     <SearchPath>
     </SearchPath>
     <WorkingDirectory>.</WorkingDirectory>
     <OutputPath>.</OutputPath>
     <Name>RPG</Name>
     <RootNamespace>RPG</RootNamespace>
+    <IsWindowsApplication>False</IsWindowsApplication>
+    <InterpreterId>Global|PythonCore|3.12</InterpreterId>
   </PropertyGroup>
   <PropertyGroup Condition=" '$(Configuration)' == 'Debug' ">
     <DebugSymbols>true</DebugSymbols>
@@ -30,8 +31,11 @@
     <Compile Include="code\battle\ui.py" />
     <Compile Include="code\dialogue.py" />
     <Compile Include="code\groups.py" />
+    <Compile Include="code\inventory_ui.py" />
     <Compile Include="code\main.py" />
+    <Compile Include="code\menus.py" />
     <Compile Include="code\player.py" />
+    <Compile Include="code\screen_transitions.py" />
     <Compile Include="code\settings.py" />
     <Compile Include="code\sprites.py" />
     <Compile Include="code\__init__.py" />
@@ -612,6 +616,9 @@
     <Content Include="images\mizu\U0.png" />
     <Content Include="images\mizu\U1.png" />
     <Content Include="images\mizu\U2.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <InterpreterReference Include="Global|PythonCore|3.12" />
   </ItemGroup>
   <Import Project="$(MSBuildExtensionsPath32)\Microsoft\VisualStudio\v$(VisualStudioVersion)\Python Tools\Microsoft.PythonTools.targets" />
   <!-- Uncomment the CoreCompile target to enable the Build command in
